@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10151b">
+  <meta name="description" content="agtest is a small C network diagnostic tool for your terminal. Check your IP, latency, jitter, and transfer speed.">
+  <title>agtest — network checks in your terminal</title>
+  <style>
+    :root { color-scheme: dark; --bg: #10151b; --panel: #171f28; --line: #283542; --text: #edf3f8; --muted: #a4b2bf; --green: #8fe3b0; --blue: #9ac8ff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: radial-gradient(ellipse at 50% -20%, #203448 0, var(--bg) 58%); color: var(--text); font: 16px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    a { color: var(--blue); }
+    .wrap { width: min(940px, calc(100% - 36px)); margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 26px 0; }
+    .brand { color: var(--text); font-weight: 750; letter-spacing: .04em; text-decoration: none; }
+    .nav { color: var(--muted); text-decoration: none; font-size: .92rem; }
+    main { padding: 74px 0 64px; }
+    .eyebrow { color: var(--green); font: 700 .78rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { max-width: 720px; margin: 14px 0 18px; font-size: clamp(2.7rem, 8vw, 5.2rem); line-height: 1.02; letter-spacing: -.055em; }
+    .lead { max-width: 650px; color: var(--muted); font-size: 1.15rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0 56px; }
+    .button { display: inline-block; border: 1px solid var(--line); border-radius: 9px; padding: 10px 16px; color: var(--text); text-decoration: none; font-weight: 650; }
+    .button.primary { background: var(--green); color: #102019; border-color: var(--green); }
+    h2 { margin: 0 0 18px; font-size: 1.45rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+    .card { padding: 20px; background: color-mix(in srgb, var(--panel) 90%, transparent); border: 1px solid var(--line); border-radius: 12px; }
+    .card h3 { margin: 0 0 7px; font-size: 1rem; }
+    .card p, .note { margin: 0; color: var(--muted); font-size: .94rem; }
+    .install { margin-top: 54px; }
+    pre { overflow-x: auto; margin: 14px 0; padding: 18px 20px; background: #0b1015; border: 1px solid var(--line); border-radius: 10px; color: var(--green); font: .9rem/1.8 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .note { margin-top: 13px; }
+    footer { border-top: 1px solid var(--line); padding: 22px 0 32px; color: var(--muted); font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#top">AGTEST</a>
+      <a class="nav" href="https://github.com/shahmammadovnihad/agtest">View source on GitHub ↗</a>
+    </header>
+    <main id="top">
+      <p class="eyebrow">A small network test for the terminal</p>
+      <h1>Know how your connection is doing.</h1>
+      <p class="lead">agtest is a lightweight command-line network diagnostic written in C. See useful connection details at a glance, without leaving your terminal.</p>
+      <div class="actions">
+        <a class="button primary" href="https://github.com/shahmammadovnihad/agtest">Get agtest on GitHub</a>
+        <a class="button" href="https://github.com/shahmammadovnihad/agtest/blob/main/README.md">Read the README</a>
+      </div>
+      <section aria-labelledby="features">
+        <h2 id="features">A quick connection check</h2>
+        <div class="grid">
+          <article class="card"><h3>Network details</h3><p>See your local IP address and connection status.</p></article>
+          <article class="card"><h3>Latency &amp; jitter</h3><p>Check response time and how consistently it behaves.</p></article>
+          <article class="card"><h3>Transfer speed</h3><p>Measure download and upload speed from one simple run.</p></article>
+          <article class="card"><h3>Failed connections</h3><p>Spot unsuccessful requests alongside the other results.</p></article>
+        </div>
+      </section>
+      <section class="install" aria-labelledby="install-title">
+        <h2 id="install-title">Build it</h2>
+        <p class="note">On Alpine Linux or an Acode terminal, install the build tools and libcurl, then compile:</p>
+        <pre><code>apk add build-base curl-dev
+git clone https://github.com/shahmammadovnihad/agtest.git
+cd agtest
+make
+./ag</code></pre>
+        <p class="note">agtest uses speed.cloudflare.com for its speed test. Cloudflare can see your IP address, and each run uses about 15 MB of data.</p>
+      </section>
+    </main>
+    <footer>Open source under the MIT License · <a href="https://github.com/shahmammadovnihad/agtest">Source code</a></footer>
+  </div>
+</body>
+</html>
